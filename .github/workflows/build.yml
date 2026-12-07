@@ -9,27 +9,21 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install Java 25
+      - name: Install Java
         uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '25'
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6
-        with:
-          gradle-version: '9.6.0'
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
 
-      - name: Extract project
-        run: |
-          unzip -o EZClient-26.3.zip -d /tmp/ezclient
-          cp -R /tmp/ezclient/EZClient-26.3/. .
-
-      - name: Build
+      - name: Build EZ Client
         run: gradle build
 
       - name: Upload JAR
@@ -37,3 +31,4 @@ jobs:
         with:
           name: EZClient-JAR
           path: build/libs/*.jar
+          if-no-files-found: error
